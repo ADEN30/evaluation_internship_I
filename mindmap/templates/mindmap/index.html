@@ -1,0 +1,446 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stage 42 - Intence | Soutenance</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="title-group">
+                    <div class="accent-bar"></div>
+                    <div>
+                        <h1>Stage de fin d'études</h1>
+                        <p class="subtitle">Développeur Full Stack • Intence • 42</p>
+                    </div>
+                </div>
+                <div class="logo-42">42</div>
+            </div>
+        </header>
+
+        <!-- Mind Map -->
+        <main class="mindmap-container">
+            <!-- Central Node -->
+            <div class="central-node" id="central">
+                <span class="node-icon">🎯</span>
+                <span>Mon Stage</span>
+            </div>
+
+            <!-- SVG Lines -->
+            <svg class="connections" id="connections">
+                <!-- Lines will be drawn by JS -->
+            </svg>
+
+            <!-- Branch Nodes -->
+            <div class="branches">
+                <!-- Intence -->
+                <div class="branch branch-top-left" data-branch="intence">
+                    <div class="branch-node" id="node-intence">
+                        <span class="node-icon">🏢</span>
+                        <span>Intence</span>
+                        <span class="expand-icon">+</span>
+                    </div>
+                    <div class="branch-content" id="content-intence">
+                        <div class="content-card">
+                            <div class="card-header">
+                                <h3>L'entreprise</h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="info-grid">
+                                    <div class="info-item">
+                                        <span class="info-icon">📅</span>
+                                        <div>
+                                            <strong>Création 2018</strong>
+                                            <p>~10 collaborateurs • La Motte-Servolex</p>
+                                        </div>
+                                    </div>
+                                    <div class="info-item">
+                                        <span class="info-icon">🏔️</span>
+                                        <div>
+                                            <strong>Tourisme & Loisirs</strong>
+                                            <p>Digitalisation du parcours client</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="tags-section">
+                                    <h4>Solutions</h4>
+                                    <div class="tags">
+                                        <span class="tag">E-ticketing</span>
+                                        <span class="tag">Contrôle d'accès</span>
+                                        <span class="tag">Apps mobiles</span>
+                                        <span class="tag">Analytics</span>
+                                    </div>
+                                </div>
+                                <div class="tags-section">
+                                    <h4>Clients</h4>
+                                    <div class="tags clients">
+                                        <span class="tag tag-outline">Alpe d'Huez</span>
+                                        <span class="tag tag-outline">Avoriaz</span>
+                                        <span class="tag tag-outline">Walygator</span>
+                                        <span class="tag tag-outline">Sanctuaire de Lourdes</span>
+                                    </div>
+                                </div>
+                                <div class="highlight-box">
+                                    <strong>Mon sujet de stage</strong>
+                                    <p>Dév. d'un assistant LLM pour voyages & séjours + outil d'analyse backoffice aidant à détecter problèmes et proposer solutions.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Projet 1: intence_copilot -->
+                <div class="branch branch-top-right" data-branch="copilot">
+                    <div class="branch-node" id="node-copilot">
+                        <span class="node-icon">⚙️</span>
+                        <span>intence_copilot</span>
+                        <span class="expand-icon">+</span>
+                    </div>
+                    <div class="branch-content" id="content-copilot">
+                        <!-- Sous mind map : contexte + features -->
+                        <div class="sub-mindmap-layout">
+                            <!-- Contexte / Probleme -->
+                            <div class="sub-context">
+                                <div class="sub-context-story">
+                                    <div class="story-step story-problem">
+                                        <strong>❌ Probleme</strong>
+                                        <p>Configuration produits Odoo manuelle, erreurs frequentes, pas d'edition en masse</p>
+                                    </div>
+                                    <div class="story-arrow">→</div>
+                                    <div class="story-step story-idea">
+                                        <strong>💡 Idee initiale</strong>
+                                        <p>IA (GPT/Claude/Gemini) pour lire PDF tarifaires</p>
+                                    </div>
+                                    <div class="story-arrow">→</div>
+                                    <div class="story-step story-fail">
+                                        <strong>✗ Echec</strong>
+                                        <p>Resultats insuffisants sans fine-tuning</p>
+                                    </div>
+                                    <div class="story-arrow">→</div>
+                                    <div class="story-step story-pivot">
+                                        <strong>✓ Pivot</strong>
+                                        <p>Excel/CSV comme format d'entree universel</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Central node -->
+                            <div class="sub-central-node">
+                                <span>⚙️</span> Module Copilot
+                            </div>
+
+                            <!-- Feature nodes -->
+                            <div class="sub-features-grid">
+                                <div class="sub-feature-card">
+                                    <div class="sub-feature-icon">📥</div>
+                                    <h4>Import CSV</h4>
+                                    <p>Import de produits depuis Excel avec validation automatique</p>
+                                    <img src="{% static 'img/copilot/import.png' %}" alt="Import CSV" class="sub-feature-img" />
+                                    <div class="sub-feature-details">
+                                        <span class="sub-detail success">Succes → creation produits</span>
+                                        <span class="sub-detail error">Erreur → rapport CSV + Odoo errors</span>
+                                    </div>
+                                </div>
+                                <div class="sub-feature-card">
+                                    <div class="sub-feature-icon">📤</div>
+                                    <h4>Export Excel</h4>
+                                    <p>Export complet du catalogue avec tous les champs</p>
+                                    <img src="{% static 'img/copilot/export.png' %}" alt="Export Excel" class="sub-feature-img" />
+                                    <div class="sub-feature-details">
+                                        <span class="sub-detail">Noms, prix, taxes, categories</span>
+                                        <span class="sub-detail">Types de produit, variantes</span>
+                                    </div>
+                                </div>
+                                <div class="sub-feature-card">
+                                    <div class="sub-feature-icon">🔍</div>
+                                    <h4>Tests de coherence</h4>
+                                    <p>Validation automatique de la configuration produits</p>
+                                    <img src="{% static 'img/copilot/tests_coherence.png' %}" alt="Tests de coherence" class="sub-feature-img" />
+                                    <div class="sub-feature-details">
+                                        <span class="sub-detail error">Critique : prix, taxes, disponibilite</span>
+                                        <span class="sub-detail warning">Avertissement : coherence gates</span>
+                                    </div>
+                                </div>
+                                <div class="sub-feature-card">
+                                    <div class="sub-feature-icon">✏️</div>
+                                    <h4>Edition en masse</h4>
+                                    <p>Modifier plusieurs produits en une seule operation</p>
+                                    <img src="{% static 'img/copilot/edition_masse.png' %}" alt="Edition en masse" class="sub-feature-img" />
+                                    <div class="sub-feature-details">
+                                        <span class="sub-detail">Type, societe, taxe, saison</span>
+                                        <span class="sub-detail success">60+ produits en un clic</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Tech -->
+                            <div class="sub-tech-bar">
+                                <span class="tag tech">Python</span>
+                                <span class="tag tech">Odoo 17</span>
+                                <span class="tag tech">ORM</span>
+                                <span class="tag tech">openpyxl</span>
+                                <span class="tag tech">XML Views</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Projet 2: uhf_bessans -->
+                <div class="branch branch-right" data-branch="uhf">
+                    <div class="branch-node" id="node-uhf">
+                        <span class="node-icon">👁️</span>
+                        <span>uhf_bessans</span>
+                        <span class="expand-icon">+</span>
+                    </div>
+                    <div class="branch-content" id="content-uhf">
+                        <div class="content-card">
+                            <div class="card-header">
+                                <h3>R&D Surveillance intelligente</h3>
+                                <span class="badge">Bessans - Ski de fond</span>
+                            </div>
+                            <div class="card-body">
+                                <div class="two-columns">
+                                    <div class="column">
+                                        <h4>🎯 Objectifs</h4>
+                                        <ul class="feature-list">
+                                            <li><span>📷</span> Détection de personnes (Hikvision)</li>
+                                            <li><span>👤</span> Ré-identification (Person Re-ID)</li>
+                                            <li><span>📡</span> Scanning RFID UHF</li>
+                                            <li><span>📊</span> Dashboard temps réel</li>
+                                        </ul>
+                                    </div>
+                                    <div class="column">
+                                        <h4>🛠️ Stack technique</h4>
+                                        <ul class="tech-list">
+                                            <li><span>🐳</span> Docker Compose : 7 services</li>
+                                            <li><span>🌐</span> Django + WebSockets</li>
+                                            <li><span>🤖</span> YOLO + OSNet (IA)</li>
+                                            <li><span>💾</span> MariaDB + Redis</li>
+                                            <li><span>🍓</span> Raspberry Pi 5</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="highlight-box terrain">
+                                    <strong>🏔️ Défi terrain</strong>
+                                    <p>Installation physique caméras + lecteurs UHF, configuration réseau sur site, déploiement embarqué.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Projet 3: smileId -->
+                <div class="branch branch-bottom-right" data-branch="smile">
+                    <div class="branch-node" id="node-smile">
+                        <span class="node-icon">😊</span>
+                        <span>smileId</span>
+                        <span class="expand-icon">+</span>
+                    </div>
+                    <div class="branch-content" id="content-smile">
+                        <div class="content-card">
+                            <div class="card-header">
+                                <h3>Reconnaissance faciale</h3>
+                                <span class="badge">Biométrie</span>
+                            </div>
+                            <div class="card-body">
+                                <div class="pipeline">
+                                    <div class="pipeline-step">📷 Capture</div>
+                                    <div class="pipeline-arrow">→</div>
+                                    <div class="pipeline-step">✅ Validation qualité</div>
+                                    <div class="pipeline-arrow">→</div>
+                                    <div class="pipeline-step">🧮 Embedding 512D</div>
+                                    <div class="pipeline-arrow">→</div>
+                                    <div class="pipeline-step">🔐 Vérification</div>
+                                </div>
+                                <div class="tech-stack">
+                                    <h4>Technologies</h4>
+                                    <div class="tags">
+                                        <span class="tag tech">FaceNet</span>
+                                        <span class="tag tech">MTCNN</span>
+                                        <span class="tag tech">Odoo</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Projet 4: Agent voyages -->
+                <div class="branch branch-bottom-left" data-branch="agent">
+                    <div class="branch-node" id="node-agent">
+                        <span class="node-icon">🤖</span>
+                        <span>Agent voyages</span>
+                        <span class="expand-icon">+</span>
+                    </div>
+                    <div class="branch-content" id="content-agent">
+                        <div class="sub-mindmap-layout">
+                            <!-- Architecture : flux utilisateur -->
+                            <div class="sub-context">
+                                <div class="sub-context-story">
+                                    <div class="story-step story-idea">
+                                        <strong>💬 Utilisateur</strong>
+                                        <p>Message en langage naturel via WebSocket temps reel</p>
+                                    </div>
+                                    <div class="story-arrow">→</div>
+                                    <div class="story-step story-problem">
+                                        <strong>🧠 Agent Cerveau</strong>
+                                        <p>Orchestration dynamique via function calling OpenAI</p>
+                                    </div>
+                                    <div class="story-arrow">→</div>
+                                    <div class="story-step story-pivot">
+                                        <strong>✓ Resultat</strong>
+                                        <p>Reponse + profil mis a jour + activites recommandees</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Central node -->
+                            <div class="sub-central-node">
+                                <span>🤖</span> Agent de Recommandations Voyages
+                            </div>
+
+                            <!-- 4 Agent cards -->
+                            <div class="sub-features-grid">
+                                <div class="sub-feature-card">
+                                    <div class="sub-feature-icon">🧠</div>
+                                    <h4>Agent Cerveau</h4>
+                                    <p>Orchestrateur principal - decide quel outil invoquer selon le contexte</p>
+                                    <div class="sub-feature-details">
+                                        <span class="sub-detail">GPT-4o-mini + function calling</span>
+                                        <span class="sub-detail success">Gere historique & routing</span>
+                                    </div>
+                                </div>
+                                <div class="sub-feature-card">
+                                    <div class="sub-feature-icon">💬</div>
+                                    <h4>Agent Reponse</h4>
+                                    <p>Genere les reponses conversationnelles et affine le profil utilisateur</p>
+                                    <div class="sub-feature-details">
+                                        <span class="sub-detail">GPT-4o-mini</span>
+                                        <span class="sub-detail success">Extraction auto des preferences</span>
+                                    </div>
+                                </div>
+                                <div class="sub-feature-card">
+                                    <div class="sub-feature-icon">🎯</div>
+                                    <h4>Agent Match</h4>
+                                    <p>Recommande des activites avec un score de compatibilite en %</p>
+                                    <div class="sub-feature-details">
+                                        <span class="sub-detail">Modele fine-tune GPT-4.1-mini</span>
+                                        <span class="sub-detail success">Scoring personnalise</span>
+                                    </div>
+                                </div>
+                                <div class="sub-feature-card">
+                                    <div class="sub-feature-icon">✈️</div>
+                                    <h4>Agent Travel</h4>
+                                    <p>Cree des itineraires jour par jour, heure par heure avec temps de trajet</p>
+                                    <div class="sub-feature-details">
+                                        <span class="sub-detail">GPT-4-turbo</span>
+                                        <span class="sub-detail success">Planning complet integre</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Recherche semantique pipeline -->
+                            <div class="sub-pipeline-section">
+                                <h4>🔍 Recherche semantique d'activites</h4>
+                                <div class="pipeline">
+                                    <div class="pipeline-step">💬 Message</div>
+                                    <div class="pipeline-arrow">→</div>
+                                    <div class="pipeline-step">🧮 Embedding 1536D</div>
+                                    <div class="pipeline-arrow">→</div>
+                                    <div class="pipeline-step">🔍 pgvector (cosinus)</div>
+                                    <div class="pipeline-arrow">→</div>
+                                    <div class="pipeline-step">🌤️ Meteo temps reel</div>
+                                    <div class="pipeline-arrow">→</div>
+                                    <div class="pipeline-step">🎯 Scoring fine-tune</div>
+                                </div>
+                            </div>
+
+                            <!-- Destinations -->
+                            <div class="sub-destinations">
+                                <span class="tag destination">🏔️ Chamonix (Alpes)</span>
+                                <span class="tag destination">⛰️ Cauterets (Pyrenees)</span>
+                            </div>
+
+                            <!-- Tech bar -->
+                            <div class="sub-tech-bar">
+                                <span class="tag tech">Django 5.2</span>
+                                <span class="tag tech">Channels / Daphne</span>
+                                <span class="tag tech">PostgreSQL 16</span>
+                                <span class="tag tech">pgvector</span>
+                                <span class="tag tech">OpenAI GPT</span>
+                                <span class="tag tech">Fine-tuning</span>
+                                <span class="tag tech">WebSocket</span>
+                                <span class="tag tech">Docker</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bilan -->
+                <div class="branch branch-left" data-branch="bilan">
+                    <div class="branch-node" id="node-bilan">
+                        <span class="node-icon">📊</span>
+                        <span>Bilan</span>
+                        <span class="expand-icon">+</span>
+                    </div>
+                    <div class="branch-content" id="content-bilan">
+                        <div class="content-card">
+                            <div class="card-header">
+                                <h3>Compétences développées</h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="two-columns skills">
+                                    <div class="column skill-column technical">
+                                        <h4>💻 Techniques</h4>
+                                        <ul>
+                                            <li>Python avancé (Odoo, Django, ML)</li>
+                                            <li>Computer Vision (OpenCV, YOLO)</li>
+                                            <li>Architecture microservices (Docker)</li>
+                                            <li>Bases de données (PostgreSQL, pgvector)</li>
+                                            <li>IA/ML (embeddings, ReID, LLM)</li>
+                                        </ul>
+                                    </div>
+                                    <div class="column skill-column soft">
+                                        <h4>🧠 Transversales</h4>
+                                        <ul>
+                                            <li>Autonomie complète</li>
+                                            <li>Prise de décisions techniques</li>
+                                            <li>Installation terrain</li>
+                                            <li>Adaptation aux contraintes</li>
+                                            <li>Communication technique</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Cliquez sur les branches pour explorer • Soutenance 42</p>
+        </footer>
+    </div>
+
+    <!-- Dive Level (nouveau niveau apres plongee) -->
+    <div class="dive-level" id="dive-level">
+        <button class="dive-back" id="dive-back">
+            <span>&#8592;</span> Retour
+        </button>
+        <div class="dive-center-node" id="dive-title"></div>
+        <div class="dive-body" id="dive-body"></div>
+    </div>
+
+    <script src="{% static 'js/mindmap.js' %}"></script>
+</body>
+</html>
